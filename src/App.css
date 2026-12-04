@@ -1,0 +1,473 @@
+
+/* =====================================
+   SHREE HARI VIVAH MANCH
+   Clean Main Website CSS
+===================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  font-family: "Noto Sans Devanagari", "Mangal", sans-serif;
+  background: #fffaf3;
+  color: #35201b;
+}
+
+.app {
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* =====================================
+   HEADER
+===================================== */
+
+.header {
+  width: 100%;
+  height: 90px;
+  min-height: 90px;
+  padding: 10px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: #ffffff;
+  box-shadow: 0 3px 18px rgba(70, 30, 20, 0.08);
+  position: relative;
+  z-index: 10;
+}
+
+.brand h2 {
+  margin: 0;
+  color: #791d25;
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.brand p {
+  margin-top: 4px;
+  color: #a36b26;
+  font-size: 13px;
+}
+
+.header nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.header nav a {
+  text-decoration: none;
+  color: #4a3028;
+  font-size: 15px;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.header nav a:hover {
+  color: #b47722;
+}
+
+/* =====================================
+   BUTTONS
+===================================== */
+
+.login-btn,
+.primary-btn {
+  border: 1px solid rgba(255, 180, 225, 0.65);
+  border-radius: 10px;
+  padding: 14px 26px;
+  background: linear-gradient(
+    135deg,
+    #86145b,
+    #c52b87,
+    #ed5aaf
+  );
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 5px 18px rgba(197, 43, 135, 0.35);
+  transition: all 0.3s ease;
+}
+
+.login-btn:hover,
+.primary-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 9px 25px rgba(224, 68, 160, 0.45);
+}
+
+/* =====================================
+   MAIN AREA
+===================================== */
+
+main {
+  width: 100%;
+  height: calc(100vh - 90px);
+  overflow: hidden;
+}
+
+/* =====================================
+   HERO BANNER
+===================================== */
+
+
+/* FULL WIDTH HERO BANNER */
+
+.hero-image-section {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+
+.hero-banner-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center;
+  margin: 0;
+}
+
+
+.hero-register-btn {
+  display: none;
+}
+
+
+/* =====================================
+   OTHER SECTIONS
+===================================== */
+
+.info-section,
+.services-section,
+.contact-section {
+  padding: 65px 7%;
+  text-align: center;
+}
+
+.info-section {
+  background: #ffffff;
+}
+
+.info-section h2,
+.services-section h2,
+.contact-section h2 {
+  color: #791d25;
+  font-size: 30px;
+  margin-bottom: 18px;
+}
+
+.info-section p,
+.contact-section p {
+  color: #68534b;
+  font-size: 17px;
+  line-height: 1.9;
+}
+
+.services-section {
+  background: #fff8ed;
+}
+
+.service-grid {
+  max-width: 1000px;
+  margin: 35px auto 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.service-card {
+  padding: 35px 20px;
+  background: #ffffff;
+  border: 1px solid #f0dfc5;
+  border-radius: 12px;
+  color: #791d25;
+  font-size: 19px;
+  font-weight: 700;
+  box-shadow: 0 5px 18px rgba(70, 30, 20, 0.06);
+  transition: transform 0.3s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-5px);
+}
+
+.footer {
+  padding: 22px 15px;
+  text-align: center;
+  color: #ffffff;
+  background: #641923;
+  font-size: 14px;
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 850px) {
+  .header {
+    height: 90px;
+    min-height: 90px;
+    padding: 8px 15px;
+    gap: 10px;
+  }
+
+  .brand h2 {
+    font-size: 20px;
+  }
+
+  .brand p {
+    font-size: 11px;
+  }
+
+  .header nav {
+    gap: 12px;
+  }
+
+  .header nav a {
+    font-size: 12px;
+  }
+
+  .login-btn {
+    padding: 10px 14px;
+    font-size: 13px;
+  }
+
+  main {
+    height: calc(100vh - 90px);
+  }
+
+  .service-grid {
+    grid-template-columns: 1fr;
+    max-width: 450px;
+  }
+}
+
+@media (max-width: 500px) {
+  .header {
+    height: 110px;
+    min-height: 110px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .header nav {
+    width: 100%;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .header nav a {
+    font-size: 11px;
+  }
+
+  main {
+    height: calc(100vh - 110px);
+  }
+
+  .hero-banner-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+}
+/* ===== HEADER HEIGHT COMPACT FIX ===== */
+
+.header {
+  height: 76px !important;
+  min-height: 76px !important;
+  padding: 5px 5% !important;
+  gap: 15px !important;
+}
+
+.brand h2 {
+  font-size: 22px !important;
+  line-height: 1.2 !important;
+}
+
+.brand p {
+  margin-top: 2px !important;
+  font-size: 11px !important;
+}
+
+.header nav {
+  gap: 24px !important;
+}
+
+.header nav a {
+  font-size: 14px !important;
+}
+
+.header .login-btn {
+  padding: 10px 20px !important;
+  font-size: 14px !important;
+}
+
+/* Header के नीचे Banner की जगह सही रखें */
+main {
+  height: calc(100vh - 76px) !important;
+}
+
+@media (max-width: 850px) {
+  .header {
+    height: auto !important;
+    min-height: 76px !important;
+  }
+
+  main {
+    height: calc(100vh - 76px) !important;
+  }
+}
+
+@media (max-width: 500px) {
+  .header {
+    min-height: 100px !important;
+  }
+
+  main {
+    height: calc(100vh - 100px) !important;
+  }
+}
+/* ===== COMPACT HEADER ===== */
+
+.header {
+  height: 60px !important;
+  min-height: 60px !important;
+  padding: 4px 5% !important;
+  gap: 12px !important;
+}
+
+.brand h2 {
+  font-size: 19px !important;
+  line-height: 1.1 !important;
+}
+
+.brand p {
+  font-size: 10px !important;
+  margin-top: 1px !important;
+}
+
+.header nav {
+  gap: 22px !important;
+}
+
+.header nav a {
+  font-size: 13px !important;
+}
+
+.header .login-btn {
+  display: none !important;
+}
+
+main {
+  height: calc(100vh - 60px) !important;
+}
+
+.hero-image-section {
+  width: 100% !important;
+  height: 100% !important;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.hero-banner-image {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  object-fit: fill !important;
+  display: block;
+}
+/* ===== FINAL HEADER & HERO FIX ===== */
+
+.header {
+  height: 70px;
+  min-height: 70px;
+  padding: 6px 5%;
+}
+
+.brand h2 {
+  font-size: 22px;
+}
+
+.brand p {
+  font-size: 11px;
+  margin-top: 2px;
+}
+
+.header nav {
+  gap: 24px;
+}
+
+.header nav a {
+  font-size: 14px;
+}
+
+.login-btn {
+  padding: 10px 20px;
+  font-size: 14px;
+}
+
+main {
+  height: calc(100vh - 70px);
+}
+
+.hero-image-section {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-banner-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+
+.hero-register-btn {
+  display: block;
+  position: absolute;
+  left: 50%;
+  top: 73%;
+  width: 45%;
+  height: 16%;
+  transform: translateX(-2%);
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  z-index: 2;
+}
+
+@media (max-width: 850px) {
+  .header {
+    height: 65px;
+    min-height: 65px;
+  }
+
+  main {
+    height: calc(100vh - 65px);
+  }
+}
