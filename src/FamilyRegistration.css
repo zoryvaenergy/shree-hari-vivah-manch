@@ -1,36 +1,71 @@
-/* Main Page */
-.family-registration-page {
-  min-height: 100vh;
-  padding: 40px 20px;
-  background: #fffaf0;
-  font-family: "Noto Sans Devanagari", sans-serif;
-  color: #333;
+/* =========================================================
+   FAMILY REGISTRATION — FORM + BIODATA CARD
+   Clean single-source stylesheet
+   ========================================================= */
+
+/* Base */
+* {
   box-sizing: border-box;
 }
 
-/* Form Container */
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+body {
+  padding: 0;
+  font-family: "Noto Sans Devanagari", "Mangal", sans-serif;
+  color: #333;
+}
+
+.family-registration-page {
+  width: 100%;
+  min-height: 100vh;
+  padding: 40px 20px;
+  background: #fffaf0;
+  font-family: "Noto Sans Devanagari", "Mangal", sans-serif;
+  color: #333;
+}
+
+/* =========================================================
+   REGISTRATION FORM
+   ========================================================= */
+
 .registration-container {
   width: 100%;
   max-width: 900px;
   margin: 0 auto;
   padding: 35px;
-  background: #ffffff;
+  background: #fff;
   border: 1px solid #eadfc8;
   border-radius: 14px;
   box-shadow: 0 5px 25px rgba(80, 45, 20, 0.08);
-  box-sizing: border-box;
 }
 
-/* Heading */
 .registration-heading {
   margin: 0 0 30px;
   color: #7b2028;
-  font-size: 30px;
-  font-weight: 700;
   text-align: center;
 }
 
-/* Form Sections */
+.registration-heading h1 {
+  margin: 0 0 10px;
+  font-size: 30px;
+  line-height: 1.35;
+  font-weight: 800;
+}
+
+.registration-heading p {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
 .registration-section {
   margin-bottom: 28px;
   padding-bottom: 25px;
@@ -47,17 +82,16 @@
   border-left: 4px solid #c9a84c;
   color: #84232c;
   font-size: 21px;
+  line-height: 1.5;
   font-weight: 700;
 }
 
-/* Form Grid */
 .form-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
 }
 
-/* Individual Fields */
 .form-group {
   display: flex;
   flex-direction: column;
@@ -67,29 +101,35 @@
 
 .form-group label {
   color: #44372d;
-  font-size: 15px;
-  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.5;
+  font-weight: 700;
+}
+
+.form-group label span {
+  color: #c62828;
 }
 
 .form-group input,
 .form-group select,
 .form-group textarea {
+  display: block;
   width: 100%;
-  min-height: 48px;
+  min-height: 50px;
   padding: 12px 14px;
   border: 1px solid #ded6c9;
   border-radius: 8px;
   background: #fffefa;
   color: #333;
   font-family: inherit;
-  font-size: 15px;
+  font-size: 16px;
+  line-height: 1.5;
   outline: none;
-  box-sizing: border-box;
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .form-group textarea {
-  min-height: 110px;
+  min-height: 115px;
   resize: vertical;
 }
 
@@ -102,32 +142,41 @@
 
 .form-group input::placeholder,
 .form-group textarea::placeholder {
-  color: #aaa;
+  color: #999;
 }
 
 .form-group select {
   cursor: pointer;
 }
 
-/* Full Width Fields */
+.form-group input[type="file"] {
+  padding: 10px;
+  background: #fff;
+}
+
+.form-group small {
+  color: #766b60;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
 .full-width {
   grid-column: 1 / -1;
 }
 
-/* Submit Button */
 .primary-btn {
   display: block;
   width: 100%;
-  min-height: 52px;
+  min-height: 54px;
   margin-top: 15px;
   padding: 13px 20px;
   border: none;
   border-radius: 9px;
   background: #84232c;
-  color: #ffffff;
+  color: #fff;
   font-family: inherit;
-  font-size: 17px;
-  font-weight: 700;
+  font-size: 18px;
+  font-weight: 800;
   cursor: pointer;
   transition: background 0.2s, transform 0.2s;
 }
@@ -143,7 +192,6 @@
   transform: none;
 }
 
-/* Success Message */
 .success-message {
   margin-top: 20px;
   padding: 14px;
@@ -155,24 +203,519 @@
   text-align: center;
 }
 
-/* Mobile Responsive */
-@media (max-width: 600px) {
+/* =========================================================
+   BIODATA CARD — NORMAL SCREEN VIEW
+   ========================================================= */
+
+.success-page {
+  padding-top: 24px;
+  padding-bottom: 30px;
+}
+
+.biodata-card {
+  width: min(100%, 1100px);
+  margin: 20px auto;
+  padding: 28px;
+  color: #fff5d6;
+  background: linear-gradient(145deg, #100003, #280008 55%, #0b0002);
+  border: 5px double #e8b83e;
+  border-radius: 14px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+}
+
+/* Header: left image | title | right image */
+.biodata-header {
+  display: grid;
+  grid-template-columns: 125px minmax(0, 1fr) 125px;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 8px 20px;
+  border-bottom: 2px solid #d9a52e;
+  text-align: center;
+}
+
+.biodata-side-image {
+  width: 120px;
+  height: 140px;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 4px double #e8b83e;
+  border-radius: 12px;
+  background: #35000f;
+  box-shadow: 0 0 12px rgba(232, 184, 62, 0.35);
+}
+
+.biodata-side-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+.biodata-header-center {
+  min-width: 0;
+}
+
+.biodata-om {
+  margin-bottom: 5px;
+  color: #ffdf70;
+  font-size: 42px;
+  line-height: 1.2;
+  font-weight: 900;
+  text-shadow: 0 0 5px #ffdf70, 0 0 12px #d99b20;
+}
+
+
+.biodata-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  flex-wrap: nowrap;
+}
+
+.biodata-title-row h1 {
+  flex: 0 1 auto;
+  min-width: 0;
+  margin: 0;
+}
+
+.biodata-title-row .header-swastik {
+  flex: 0 0 auto;
+  margin: 0;
+}
+
+
+.biodata-title-row h1,
+.biodata-header h1 {
+  margin: 0;
+  color: #ffdf70;
+  font-size: clamp(25px, 2.5vw, 36px);
+  line-height: 1.45;
+  font-weight: 900;
+  text-align: center;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.8);
+  overflow-wrap: anywhere;
+}
+
+.header-swastik {
+  flex: 0 0 auto;
+  color: #ffdf70;
+  font-size: 28px;
+  line-height: 1;
+  font-weight: 900;
+  text-shadow: 0 0 5px #ffdf70, 0 0 12px #d99b20;
+}
+
+.biodata-header-center > p {
+  margin: 8px 0 16px;
+  color: #fff;
+  font-size: 17px;
+  line-height: 1.5;
+  font-weight: 600;
+}
+
+.biodata-heading,
+.biodata-id {
+  display: inline-block;
+  max-width: 100%;
+  margin: 5px 4px;
+  padding: 9px 15px;
+  border: 2px solid #e8b83e;
+  border-radius: 30px;
+  color: #ffe08a;
+  font-size: 16px;
+  line-height: 1.5;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+/* Details on left, portrait and contact on right */
+.biodata-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.85fr);
+  align-items: start;
+  gap: 22px;
+  padding: 20px 0;
+}
+
+.biodata-details {
+  width: 100%;
+  min-width: 0;
+}
+
+.biodata-row {
+  display: grid;
+  grid-template-columns: 34px minmax(125px, 0.8fr) minmax(0, 1.2fr);
+  align-items: start;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid rgba(232, 184, 62, 0.35);
+  color: #fff8e8;
+  font-size: 19px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.biodata-number {
+  display: inline-flex;
+  min-height: 27px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #e8b83e;
+  border-radius: 50%;
+  color: #ffe078;
+  font-size: 15px;
+  line-height: 1;
+  font-weight: 800;
+}
+
+.biodata-row strong {
+  color: #ffe08a;
+  font-weight: 800;
+}
+
+.biodata-value {
+  color: #fff8e8;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.biodata-photo-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  width: 100%;
+  text-align: center;
+}
+
+.biodata-photo-frame {
+  display: block;
+  width: 100%;
+  max-width: 390px;
+  height: auto;
+  margin: 0 auto;
+  padding: 7px;
+  border: 6px double #e8b83e;
+  outline: 2px dotted #d9a52e;
+  outline-offset: 4px;
+  border-radius: 18px;
+  background: #35000f;
+  box-shadow: 0 0 12px rgba(232, 184, 62, 0.45);
+  overflow: hidden;
+}
+
+.biodata-photo-frame .biodata-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 620px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  object-fit: contain;
+  object-position: center;
+  background: #35000f;
+}
+
+.biodata-no-photo {
+  display: grid;
+  width: 100%;
+  min-height: 260px;
+  place-items: center;
+  border: 2px solid #e8b83e;
+  border-radius: 12px;
+  color: #ffe078;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.biodata-photo-section h2 {
+  margin: 10px 0 4px;
+  color: #ffe078;
+  font-size: 24px;
+  line-height: 1.4;
+  font-weight: 900;
+  overflow-wrap: anywhere;
+}
+
+.biodata-contact {
+  width: 100%;
+  margin-top: 8px;
+  padding: 14px;
+  border: 2px solid #dba83a;
+  border-radius: 14px;
+  color: #fff4d2;
+  overflow-wrap: anywhere;
+}
+
+.biodata-contact h3 {
+  margin: 0 0 8px;
+  color: #ffd45c;
+  font-size: 19px;
+}
+
+.biodata-contact p {
+  margin: 5px 0;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.biodata-footer {
+  padding-top: 14px;
+  border-top: 2px solid #d9a52e;
+  color: #fff0c2;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.biodata-footer p {
+  margin: 6px 0;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.biodata-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 20px auto;
+}
+
+.biodata-actions button {
+  min-height: 48px;
+  padding: 12px 20px;
+  border: 2px solid #e8b83e;
+  border-radius: 10px;
+  background: #8b1745;
+  color: #fff;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.biodata-actions button:hover {
+  background: #65112f;
+}
+
+/* =========================================================
+   DOWNLOAD MODE
+   Fixed wide canvas; independent from mobile screen layout.
+   Large readable text and complete, uncropped portrait.
+   ========================================================= */
+
+.biodata-card.exporting {
+  width: 1400px !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 30px !important;
+  border-width: 5px !important;
+  border-radius: 14px !important;
+  overflow: visible !important;
+  box-sizing: border-box !important;
+}
+
+.biodata-card.exporting .biodata-header {
+  display: grid !important;
+  grid-template-columns: 135px minmax(0, 1fr) 135px !important;
+  align-items: center !important;
+  gap: 18px !important;
+  padding: 14px 10px 22px !important;
+}
+
+.biodata-card.exporting .biodata-side-image {
+  width: 125px !important;
+  height: 145px !important;
+  margin: 0 auto !important;
+}
+
+.biodata-card.exporting .biodata-title-row h1 {
+  font-size: 34px !important;
+  line-height: 1.4 !important;
+  white-space: normal !important;
+}
+
+.biodata-card.exporting .biodata-om {
+  font-size: 44px !important;
+}
+
+.biodata-card.exporting .biodata-header-center > p {
+  font-size: 19px !important;
+}
+
+.biodata-card.exporting .biodata-heading,
+.biodata-card.exporting .biodata-id {
+  font-size: 17px !important;
+  padding: 10px 17px !important;
+}
+
+.biodata-card.exporting .biodata-content {
+  display: grid !important;
+  width: 100% !important;
+  max-width: none !important;
+  grid-template-columns: minmax(0, 1.25fr) minmax(390px, 0.85fr) !important;
+  align-items: start !important;
+  gap: 24px !important;
+  padding: 20px 0 !important;
+  box-sizing: border-box !important;
+}
+
+.biodata-card.exporting .biodata-details,
+.biodata-card.exporting .biodata-photo-section {
+  width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+
+.biodata-card.exporting .biodata-row {
+  grid-template-columns: 36px minmax(150px, 0.8fr) minmax(0, 1.2fr) !important;
+  gap: 10px !important;
+  padding: 9px 0 !important;
+  font-size: 22px !important;
+  line-height: 1.5 !important;
+}
+
+.biodata-card.exporting .biodata-number {
+  min-height: 29px !important;
+  font-size: 16px !important;
+}
+
+.biodata-card.exporting .biodata-row strong,
+.biodata-card.exporting .biodata-value {
+  font-size: 22px !important;
+  line-height: 1.5 !important;
+}
+
+.biodata-card.exporting .biodata-photo-section {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 12px !important;
+  padding: 0 !important;
+}
+
+.biodata-card.exporting .biodata-photo-frame {
+  width: 100% !important;
+  max-width: 470px !important;
+  height: auto !important;
+  margin: 0 auto !important;
+}
+
+.biodata-card.exporting .biodata-photo-frame .biodata-photo {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  max-height: 650px !important;
+  object-fit: contain !important;
+  object-position: center !important;
+}
+
+.biodata-card.exporting .biodata-photo-section h2 {
+  width: 100% !important;
+  font-size: 26px !important;
+}
+
+.biodata-card.exporting .biodata-contact {
+  width: 100% !important;
+  padding: 16px !important;
+}
+
+.biodata-card.exporting .biodata-contact h3 {
+  font-size: 21px !important;
+}
+
+.biodata-card.exporting .biodata-contact p {
+  font-size: 18px !important;
+}
+
+.biodata-card.exporting .biodata-footer p {
+  font-size: 16px !important;
+}
+
+/* =========================================================
+   PRINT
+   ========================================================= */
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 8mm;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  #biodata-card,
+  #biodata-card * {
+    visibility: visible;
+  }
+
+  #biodata-card {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    margin: 0;
+    box-shadow: none;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .biodata-actions {
+    display: none !important;
+  }
+}
+
+/* =========================================================
+   RESPONSIVE SCREEN VIEW
+   ========================================================= */
+
+@media (max-width: 900px) {
   .family-registration-page {
-    padding: 20px 10px;
+    padding: 24px 14px;
   }
 
+  .biodata-card {
+    padding: 18px;
+  }
+
+  .biodata-content {
+    grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
+    gap: 16px;
+  }
+
+  .biodata-row {
+    grid-template-columns: 30px minmax(100px, 0.8fr) minmax(0, 1.2fr);
+    font-size: 16px;
+    gap: 7px;
+  }
+}
+
+@media (max-width: 700px) {
   .registration-container {
-    padding: 20px 15px;
-    border-radius: 10px;
+    padding: 22px 16px;
   }
 
-  .registration-heading {
-    font-size: 24px;
-    margin-bottom: 24px;
+  .registration-heading h1 {
+    font-size: 25px;
+  }
+
+  .registration-heading p {
+    font-size: 15px;
   }
 
   .registration-section h3 {
-    font-size: 18px;
+    font-size: 19px;
   }
 
   .form-grid {
@@ -185,46 +728,373 @@
   }
 
   .form-group label {
-    font-size: 14px;
+    font-size: 15px;
   }
 
   .form-group input,
   .form-group select,
   .form-group textarea {
+    font-size: 16px;
+  }
+
+  .biodata-card {
+    padding: 13px;
+    margin: 8px auto;
+    border-width: 3px;
+  }
+
+  .biodata-header {
+    grid-template-columns: 72px minmax(0, 1fr) 72px;
+    gap: 6px;
+    padding: 8px 2px 14px;
+  }
+
+  .biodata-side-image {
+    width: 68px;
+    height: 88px;
+    border-width: 2px;
+  }
+
+  .biodata-om {
+    font-size: 30px;
+  }
+
+  .biodata-title-row {
+    gap: 4px;
+  }
+
+  .biodata-title-row h1 {
+    font-size: 17px;
+  }
+
+  .header-swastik {
+    font-size: 17px;
+  }
+
+  .biodata-header-center > p {
+    margin: 5px 0 10px;
+    font-size: 12px;
+  }
+
+  .biodata-heading,
+  .biodata-id {
+    margin: 3px 1px;
+    padding: 6px 8px;
+    font-size: 11px;
+  }
+
+  .biodata-content {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .biodata-photo-section {
+    grid-row: 1;
+  }
+
+  .biodata-photo-frame {
+    max-width: 300px;
+  }
+
+  .biodata-row {
+    grid-template-columns: 27px minmax(85px, 0.8fr) minmax(0, 1.2fr);
+    gap: 6px;
+    padding: 7px 0;
     font-size: 14px;
   }
 
-  .primary-btn {
-    font-size: 16px;
+  .biodata-number {
+    min-height: 23px;
+    font-size: 12px;
+  }
+
+  .biodata-photo-section h2 {
+    font-size: 20px;
+  }
+
+  .biodata-contact {
+    padding: 10px;
+  }
+
+  .biodata-contact h3 {
+    font-size: 17px;
+  }
+
+  .biodata-contact p,
+  .biodata-footer p {
+    font-size: 13px;
+  }
+
+  .biodata-actions {
+    flex-direction: column;
+  }
+
+  .biodata-actions button {
+    width: 100%;
   }
 }
-.registration-heading h1 {
-  font-size: 24px;
-}
 
-.registration-heading p {
-  font-size: 14px;
-}
-/* Family Registration Page Scroll Fix */
-
+/* FORM SCROLL FIX */
 html,
 body,
 #root {
-  width: 100%;
-  min-height: 100%;
   height: auto !important;
-  overflow-x: hidden;
+  min-height: 100% !important;
+  overflow-x: hidden !important;
   overflow-y: auto !important;
 }
 
-body {
-  margin: 0;
-  padding: 0;
+.family-registration-page {
+  height: auto !important;
+  min-height: 100vh;
+  overflow: visible !important;
 }
 
-.family-registration-page {
-  width: 100%;
-  min-height: 100vh;
+.registration-container {
   height: auto !important;
   overflow: visible !important;
+}
+
+.registration-container form {
+  height: auto !important;
+  overflow: visible !important;
+}
+
+/* =========================================
+   BIODATA MAIN TITLE - GOLDEN GLOW
+========================================= */
+
+.biodata-card .biodata-main-title {
+  display: block !important;
+  width: 100% !important;
+  margin: 8px auto 12px !important;
+  padding: 4px 8px !important;
+
+  text-align: center !important;
+  font-family: inherit !important;
+  font-size: 38px !important;
+  font-weight: 900 !important;
+  line-height: 1.45 !important;
+
+  color: #ffe28a !important;
+
+  background: linear-gradient(
+    90deg,
+    #d69b24,
+    #fff2b0,
+    #ffd34d,
+    #fff8d8,
+    #d69b24
+  );
+
+  background-size: 250% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  text-shadow:
+    0 0 5px rgba(255, 215, 90, 0.65),
+    0 0 12px rgba(255, 190, 40, 0.55),
+    0 0 22px rgba(255, 180, 20, 0.35);
+
+  animation: biodataTitleShimmer 3s ease-in-out infinite;
+}
+
+@keyframes biodataTitleShimmer {
+  0% {
+    background-position: 0% center;
+    filter: brightness(1);
+  }
+
+  50% {
+    background-position: 100% center;
+    filter: brightness(1.4);
+  }
+
+  100% {
+    background-position: 0% center;
+    filter: brightness(1);
+  }
+}
+
+/* Mobile adjustment */
+@media (max-width: 600px) {
+  .biodata-card .biodata-main-title {
+    font-size: 25px !important;
+  }
+}
+
+/* Download / print में animation स्थिर रखें */
+.biodata-card.exporting .biodata-main-title {
+  animation: none !important;
+  filter: brightness(1.15);
+}
+
+/* Main heading - larger golden glow */
+.biodata-card .biodata-main-title {
+  font-size: 44px !important;
+  line-height: 1.4 !important;
+  font-weight: 900 !important;
+
+  text-shadow:
+    0 0 7px rgba(255, 225, 100, 0.95),
+    0 0 15px rgba(255, 195, 40, 0.85),
+    0 0 28px rgba(255, 180, 20, 0.65);
+}
+
+/* Download image: permanent golden glow */
+.biodata-card.exporting .biodata-main-title {
+  animation: none !important;
+  filter: brightness(1.4) !important;
+
+  text-shadow:
+    0 0 8px rgba(255, 230, 130, 1),
+    0 0 18px rgba(255, 200, 50, 0.95),
+    0 0 30px rgba(255, 180, 20, 0.75) !important;
+}
+
+@media (max-width: 600px) {
+  .biodata-card .biodata-main-title {
+    font-size: 28px !important;
+  }
+}
+
+/* CLEAR GOLDEN HEADING - FINAL FIX */
+
+.biodata-card .biodata-main-title {
+  font-size: 36px !important;
+  font-weight: 900 !important;
+  line-height: 1.4 !important;
+  text-align: center !important;
+
+  color: #ffe28a !important;
+  background: none !important;
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
+  -webkit-text-fill-color: #ffe28a !important;
+
+  text-shadow:
+    0 0 2px rgba(255, 220, 120, 0.45),
+    0 0 6px rgba(255, 190, 50, 0.25) !important;
+
+  animation: biodataClearGlow 3s ease-in-out infinite !important;
+}
+
+@keyframes biodataClearGlow {
+  0%, 100% {
+    filter: brightness(1);
+  }
+  50% {
+    filter: brightness(1.15);
+  }
+}
+
+/* Download image: clear and sharp */
+.biodata-card.exporting .biodata-main-title {
+  animation: none !important;
+  filter: none !important;
+  color: #ffe28a !important;
+  -webkit-text-fill-color: #ffe28a !important;
+  text-shadow: 0 0 3px rgba(255, 210, 90, 0.35) !important;
+}
+
+@media (max-width: 600px) {
+  .biodata-card .biodata-main-title {
+    font-size: 27px !important;
+  }
+}
+
+/* =================================
+   BIODATA DATA FONT SIZE - 1 TO 20
+================================= */
+
+.biodata-content .biodata-row {
+  min-height: 48px;
+  padding: 9px 4px;
+  box-sizing: border-box;
+}
+
+.biodata-content .biodata-number {
+  font-size: 21px !important;
+  font-weight: 800 !important;
+  line-height: 1.4;
+}
+
+.biodata-content .biodata-row strong {
+  font-size: 23px !important;
+  font-weight: 800 !important;
+  line-height: 1.4;
+}
+
+.biodata-content .biodata-value {
+  font-size: 23px !important;
+  font-weight: 800 !important;
+  line-height: 1.4;
+}
+
+/* BIODATA FONT SIZE - WEBSITE AND DOWNLOAD */
+
+.biodata-content .biodata-row {
+  font-size: 23px !important;
+  line-height: 1.5 !important;
+}
+
+.biodata-content .biodata-row strong {
+  font-size: 26px !important;
+  font-weight: 800 !important;
+}
+
+.biodata-content .biodata-row .biodata-value {
+  font-size: 26px !important;
+  font-weight: 800 !important;
+  line-height: 1.4 !important;
+}
+
+.biodata-content .biodata-number {
+  font-size: 23px !important;
+  font-weight: 800 !important;
+}
+
+/* FOOTER ADDRESS - BIG & BOLD */
+.biodata-footer p {
+  font-family: "Noto Sans Devanagari", "Mangal", sans-serif !important;
+  font-size: 22px !important;
+  font-weight: 900 !important;
+  line-height: 1.7 !important;
+  color: #ffe8a0 !important;
+  text-shadow: 0 0 2px #ffd700;
+}
+
+/* CONTACT DETAILS - BOLD */
+.biodata-contact,
+.biodata-contact p,
+.biodata-contact strong {
+  font-family: "Noto Sans Devanagari", "Mangal", sans-serif !important;
+  font-size: 22px !important;
+  font-weight: 900 !important;
+  line-height: 1.6 !important;
+  color: #fff0bd !important;
+}
+
+/* संस्था के नाम के पास स्वास्तिक */
+.biodata-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+}
+
+.biodata-title-row h1 {
+  width: auto !important;
+  flex: 0 1 auto !important;
+  margin: 0 !important;
+  white-space: nowrap;
+}
+
+.biodata-title-row .header-swastik {
+  flex: 0 0 auto;
+  font-size: 25px;
+  margin: 0 !important;
+  line-height: 1;
 }

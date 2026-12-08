@@ -4,7 +4,9 @@ import { db, auth } from "./firebase";
 import { signInAnonymously } from "firebase/auth";
 import { supabase } from "./supabase";
 import "./FamilyRegistration.css";
-
+import { toPng } from "html-to-image";
+import shriNarayan from "./assets/shri-narayan.png";
+import varVadhuMala from "./assets/var-vadhu-mala.png";
 const initialForm = {
   photo: null,
 
@@ -146,6 +148,72 @@ function FamilyRegistration() {
   const [form, setForm] = useState(initialForm);
   const [submitted, setSubmitted] = useState(false);
 const [registrationId, setRegistrationId] = useState("");
+const [savedPhotoUrl, setSavedPhotoUrl] = useState("");
+  const downloadBiodata = async () => {
+    const card = document.getElementById("biodata-card");
+
+    if (!card) {
+      alert("परिचय पत्र उपलब्ध नहीं है।");
+      return;
+    }
+
+    try {
+      card.classList.add("exporting");
+
+      // फोटो और हिंदी फॉन्ट पूरी तरह तैयार होने दें
+      await Promise.all(
+        Array.from(card.querySelectorAll("img")).map(async (img) => {
+          if (!img.complete) {
+            await new Promise((resolve) => {
+              img.onload = resolve;
+              img.onerror = resolve;
+            });
+          }
+          if (img.decode) {
+            await img.decode().catch(() => {});
+          }
+        })
+      );
+
+      if (document.fonts?.ready) {
+        await document.fonts.ready;
+      }
+
+      // कार्ड की पूरी वास्तविक लंबाई-कौड़ाई लें ताकि नीचे का भाग न कटे
+      const cardWidth = Math.ceil(card.scrollWidth);
+      const cardHeight = Math.ceil(card.scrollHeight);
+
+      const imageUrl = await toPng(card, {
+        cacheBust: true,
+        pixelRatio: 2,
+        backgroundColor: "#250006",
+        width: cardWidth,
+        height: cardHeight,
+        style: {
+          width: `${cardWidth}px`,
+          height: `${cardHeight}px`,
+          maxWidth: "none",
+          margin: "0",
+          transform: "none",
+        },
+      });
+
+      const link = document.createElement("a");
+      link.download = `${form.fullName || "Parichay-Patra"}-${registrationId}.png`;
+      link.href = imageUrl;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+
+      alert("आपका पूरा परिचय पत्र PNG में डाउनलोड हो गया है।");
+    } catch (error) {
+      console.error("Image Download Error:", error);
+      alert("इमेज डाउनलोड नहीं हो पाई। कृपया दोबारा प्रयास करें।");
+    } finally {
+      card.classList.remove("exporting");
+    }
+  };
+
   const handleChange = (e) => {
     const { name, value, files, type } = e.target;
 
@@ -249,7 +317,7 @@ if (form.photo) {
   };
 
 await set(newRegistrationRef, registrationData);
-
+setSavedPhotoUrl(photoUrl);
 setRegistrationId(newRegistrationRef.key);
 
 alert("परिवार पंजीकरण सफलतापूर्वक सेव हो गया।");
@@ -260,27 +328,155 @@ setSubmitted(true);
   alert("जानकारी सेव नहीं हुई। कृपया दोबारा प्रयास करें।");
 }
   };
-if (submitted) {
-  return (
-    <div className="family-registration-page">
-      <div className="registration-container">
-        <div className="registration-heading">
-          <h1>पंजीकरण सफल रहा!</h1>
-          <p>श्री हरि सर्व स्वर्णकार समाज विवाह मंच</p>
-        </div>
 
-        <div className="success-message">
-          परिवार की जानकारी सफलतापूर्वक Firebase में सेव हो गई है।
-        </div>
+  if (submitted) {
+    const biodataFields = [
+      ["नाम", form.fullName],
+      ["पिता का नाम", form.fatherName],
+      ["माता का नाम", form.motherName],
+      ["जन्म स्थान", form.birthPlace],
+      ["जन्म दिनांक", form.dateOfBirth],
+      ["जन्म समय", form.birthTime],
+      ["आयु", form.age ? `${form.age} वर्ष` : ""],
+      ["कद", form.height],
+      ["शिक्षा", form.education],
+      ["व्यवसाय", form.occupation],
+      ["आय", form.income ? `${form.income} (${form.incomeType})` : ""],
+      ["गोत्र", form.gotra],
+      ["मामा गोत्र", form.mamaGotra],
+      ["मांगलिक स्थिति", form.manglikStatus],
+      ["वैवाहिक स्थिति", form.maritalStatus],
+      ["स्वर्णकार वर्ग", form.swarnkarClass],
+      ["पारिवारिक स्थिति", form.familyStatus],
+      ["भाई-बहन", form.siblings],
+      ["निवास", [form.city, form.district, form.state].filter(Boolean).join(", ")],
+      ["प्राथमिकता", form.priority],
+      ["जीवनसाथी से अपेक्षाएँ", form.expectations],
+    ].filter(([, value]) => value);
 
-        <h2>आपकी Family Registration ID</h2>
-        <h3>{registrationId}</h3>
+    const shareText = [
+      "श्री हरि सर्व स्वर्णकार समाज विवाह मंच",
+      "परिवार पंजीकरण परिचय पत्र",
+      `नाम: ${form.fullName}`,
+      `पंजीकरण ID: ${registrationId}`,
+      `शिक्षा: ${form.education}`,
+      `व्यवसाय: ${form.occupation}`,
+      `गोत्र: ${form.gotra}`,
+      `संपर्क: ${form.senderMobile}`,
+    ].join("\n");
 
-        <p>कृपया इस ID को भविष्य के लिए सुरक्षित रखें।</p>
-      </div>
+    return (
+      <div className="family-registration-page success-page">
+        <div className="biodata-card" id="biodata-card">
+          <header className="biodata-header">
+
+  <div className="biodata-side-image">
+    <img src={shriNarayan} alt="श्री नारायण" />
+  </div>
+
+  <div className="biodata-header-center">
+    <div className="biodata-om">ॐ</div>
+
+<div className="biodata-title-row">
+  <span className="header-swastik">卐</span>
+
+  <h1 className="biodata-main-title">
+  श्री हरि सर्व स्वर्णकार समाज विवाह मंच
+</h1>
+
+  <span className="header-swastik">卐</span>
+</div>
+    <p>परिवार से परिवार तक, श्रेष्ठ रिश्तों का सेतु</p>
+
+    <div className="biodata-heading">
+      परिवार पंजीकरण परिचय पत्र
     </div>
-  );
-}
+
+    <div className="biodata-id">
+      ID : {registrationId}
+    </div>
+  </div>
+
+  <div className="biodata-side-image">
+    <img src={varVadhuMala} alt="वर-वधू वरमाला" />
+  </div>
+
+</header>
+
+          <div className="biodata-content">
+            <div className="biodata-details">
+              {biodataFields.map(([label, value], index) => (
+                <div className="biodata-row" key={label}>
+                  <span className="biodata-number">{index + 1}</span>
+                  <strong>{label}</strong>
+                  <span className="biodata-value">{value}</span>
+                </div>
+              ))}
+            </div>
+
+            
+<div className="biodata-photo-section">
+  {savedPhotoUrl ? (
+    <div className="biodata-photo-frame">
+      <img
+        src={savedPhotoUrl}
+        alt={form.fullName}
+        className="biodata-photo"
+        crossOrigin="anonymous"
+      />
+    </div>
+  ) : (
+    <div className="biodata-no-photo">
+      फोटो उपलब्ध नहीं
+    </div>
+  )}
+
+  
+
+              <h2>{form.fullName}</h2>
+
+              <div className="biodata-contact">
+                <h3>संपर्क विवरण</h3>
+                <p>{form.senderName}</p>
+                <p>{form.senderMobile}</p>
+                {form.senderRelation && <p>रिश्ता: {form.senderRelation}</p>}
+              </div>
+            </div>
+          </div>
+
+          <footer className="biodata-footer">
+            <p>
+              पता: {[form.city, form.district, form.state]
+                .filter(Boolean)
+                .join(", ")}
+            </p>
+            <p>
+              प्रोफाइल में दी गई जानकारी को रिश्ता तय करने से पहले
+              स्वयं सत्यापित कर लें।
+            </p>
+          </footer>
+        </div>
+
+        <div className="biodata-actions">
+          <button onClick={downloadBiodata}>
+  📥 परिचय पत्र फोटो डाउनलोड करें
+</button>
+
+          <button
+            onClick={() =>
+              window.open(
+                `https://wa.me/?text=${encodeURIComponent(shareText)}`,
+                "_blank"
+              )
+            }
+          >
+            WhatsApp पर जानकारी शेयर करें
+          </button>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="family-registration-page">
       <div className="registration-container">
