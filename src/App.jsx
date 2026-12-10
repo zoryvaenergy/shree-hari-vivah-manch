@@ -1,11 +1,20 @@
-
+import { useState } from 'react'
 import FamilyRegistration from './FamilyRegistration'
 import './App.css'
+import {
+  FaWhatsapp,
+  FaFacebookF,
+  FaYoutube,
+  FaTelegramPlane,
+  FaInstagram
+} from 'react-icons/fa'
 
-import shriNarayan from './assets/shri-narayan.png'
-import varVadhuMala from './assets/var-vadhu-mala.png'
+import { SiGmail } from 'react-icons/si'
+import shriNarayan from './assets/shri-narayan-transparent.png'
+import varVadhuMala from './assets/var-vadhu-mala-transparent.png'
 
 function App() {
+  const [menuOpen, setMenuOpen] = useState(false)
   const isRegistration =
     window.location.pathname === '/family-registration'
 
@@ -31,12 +40,21 @@ function App() {
           <p>परिवार से परिवार तक</p>
         </div>
 
-        <nav>
-          <a href="#home">होम</a>
-          <a href="#about">हमारे बारे में</a>
-          <a href="#services">हमारी सेवाएँ</a>
-          <a href="#contact">संपर्क करें</a>
-        </nav>
+        <button
+  className="menu-toggle"
+  onClick={() => setMenuOpen(!menuOpen)}
+  aria-label="मेन्यू खोलें"
+  aria-expanded={menuOpen}
+>
+  {menuOpen ? '✕' : '☰'}
+</button>
+
+<nav className={menuOpen ? 'open' : ''}>
+  <a href="#home" onClick={() => setMenuOpen(false)}>होम</a>
+  <a href="#about" onClick={() => setMenuOpen(false)}>हमारे बारे में</a>
+  <a href="#services" onClick={() => setMenuOpen(false)}>हमारी सेवाएँ</a>
+  <a href="#contact" onClick={() => setMenuOpen(false)}>संपर्क करें</a>
+</nav>
       </header>
 
       {/* MAIN HERO SECTION */}
@@ -98,6 +116,135 @@ function App() {
           </div>
 
         </section>
+                  {/* ABOUT SECTION */}
+        <section className="about-section" id="about">
+
+          <div className="about-heading">
+            <span>🌹 हमारा परिचय 🌹</span>
+
+            <h2>श्री हरि सर्व स्वर्णकार समाज विवाह मंच</h2>
+
+            <p>
+              परिवार से परिवार तक, श्रेष्ठ रिश्तों का सेतु
+            </p>
+          </div>
+
+         
+<div className="about-content">
+
+  <div className="about-card">
+    <div className="about-icon">👨‍👩‍👧</div>
+<h3>हमारे बारे में</h3>
+    <p>
+      विवाह दो व्यक्तियों के साथ-साथ दो परिवारों का
+      पवित्र संबंध है। इसी भावना के साथ श्री हरि सर्व
+      स्वर्णकार समाज विवाह मंच की शुरुआत की गई है।
+    </p>
+    <p>
+      हमारा उद्देश्य स्वर्णकार समाज के परिवारों को
+      एक डिजिटल मंच पर जोड़ना और विवाह योग्य युवक-
+      युवतियों का परिचय परिवारों तक पहुँचाने में
+      सहयोग करना है।
+    </p>
+  </div>
+
+  <div className="about-card">
+    <div className="about-icon">🎯</div>
+<h3>हमारा उद्देश्य</h3>
+
+<p>
+  समस्त स्वर्णकार समाज के सभी उपवर्गों के बीच
+  आपसी परिचय बढ़ाना तथा परिवारों को जोड़कर
+  वैवाहिक संबंध स्थापित करने के अवसर उपलब्ध कराना।
+
+  हमारा प्रयास है कि समाज का कोई भी विवाह योग्य
+  युवक या युवती केवल उपवर्गों के बीच दूरी अथवा
+  सीमित परिचय के कारण अच्छे वैवाहिक संबंधों से
+  वंचित न रहे। हम परिवारों के बीच विश्वास,
+  सम्मान और आपसी सहमति के साथ रिश्ते स्थापित
+  करने का एक साझा मंच बनाना चाहते हैं।
+</p>
+  </div>
+
+  <div className="about-card">
+    <div className="about-icon">🤝</div>
+  <h3>हमारा संकल्प</h3>
+
+<p>
+  हम सभी समाज बंधुओं को डिजिटल सेवाओं के माध्यम से
+  एकजुट कर, अपने समर्पित कार्यकर्ताओं के सहयोग से
+  प्रत्येक विवाह योग्य युवक-युवती के लिए योग्य रिश्ता
+  तलाशने और परिवारों के बीच वैवाहिक संबंध स्थापित
+  कराने का निरंतर प्रयास करेंगे।
+
+  हमारा लक्ष्य है कि प्रत्येक पंजीकृत विवाह योग्य
+  युवक-युवती को यथासंभव 6 माह के भीतर उचित रिश्ता
+  तलाशने में सहयोग मिले। यह प्रयास परिवारों की
+  सहमति, आपसी समझ और पारिवारिक सम्मान के साथ होगा।
+
+  इसके साथ ही शिक्षा, स्वास्थ्य, महिला सशक्तिकरण,
+  युवा विकास, रोजगार, जरूरतमंद परिवारों की सहायता
+  तथा समाज के उत्थान के लिए हर संभव सामाजिक कार्य
+  करना हमारा संकल्प है।
+</p>
+  </div>
+
+</div>
+
+        </section>
+        {/* SERVICES SECTION */}
+<section className="services-section" id="services">
+
+  <div className="services-heading">
+    <span>🌹 हमारी सेवाएँ 🌹</span>
+    <h2>आपके परिवार के लिए हमारा सहयोग</h2>
+    <p>
+      रिश्तों की तलाश से लेकर परिवारों के परिचय तक,
+      हर कदम पर आपके साथ।
+    </p>
+  </div>
+
+  <div className="services-grid">
+
+    <div className="service-card">
+      <div className="service-icon">👨‍👩‍👧</div>
+      <h3>परिवार पंजीकरण</h3>
+      <p>अपने परिवार का पंजीकरण कराकर विवाह मंच से जुड़ें।</p>
+    </div>
+
+    <div className="service-card">
+      <div className="service-icon">💍</div>
+      <h3>विवाह योग्य परिचय</h3>
+      <p>विवाह योग्य युवक-युवतियों का परिचय उपलब्ध कराने में सहयोग।</p>
+    </div>
+
+    <div className="service-card">
+      <div className="service-icon">🤝</div>
+      <h3>रिश्ता तलाशने में सहयोग</h3>
+      <p>परिवार की पसंद और आवश्यकता के अनुसार उपयुक्त रिश्ते तलाशने में सहायता।</p>
+    </div>
+
+    <div className="service-card">
+      <div className="service-icon">📞</div>
+      <h3>परिवार संपर्क</h3>
+      <p>दोनों परिवारों के बीच परिचय और बातचीत आगे बढ़ाने में सहयोग।</p>
+    </div>
+
+    <div className="service-card">
+      <div className="service-icon">🧑‍💼</div>
+      <h3>समाज कार्यकर्ता सहयोग</h3>
+      <p>समर्पित कार्यकर्ताओं के माध्यम से परिवारों को मार्गदर्शन।</p>
+    </div>
+
+    <div className="service-card">
+      <div className="service-icon">🌐</div>
+      <h3>डिजिटल विवाह मंच</h3>
+      <p>समस्त स्वर्णकार समाज के उपवर्गों के परिवारों को एक डिजिटल मंच पर जोड़ना।</p>
+    </div>
+
+  </div>
+
+</section>
       </main>
 
 <section className="promise-section">
@@ -122,6 +269,78 @@ function App() {
       सफलता दोनों परिवारों की सहमति, सक्रियता और निर्णय पर निर्भर करेगी।
     </span>
   </div>
+</section>
+
+{/* CONTACT SECTION */}
+<section className="contact-section" id="contact">
+
+  <div className="contact-heading">
+    <span>🌹 हमसे जुड़ें 🌹</span>
+    <h2>संपर्क करें</h2>
+    <p>
+      श्री हरि सर्व स्वर्णकार समाज विवाह मंच
+    </p>
+    <p>
+      परिवार से परिवार तक, श्रेष्ठ रिश्तों का सेतु
+    </p>
+  </div>
+
+  <div className="contact-card">
+
+    <div className="contact-phone">
+      <div className="contact-icon">📞</div>
+      <h3>हमसे सीधे संपर्क करें</h3>
+      <p>+91</p>
+      <span>कॉल एवं मोबाइल संपर्क</span>
+    </div>
+
+    <h3 className="social-title">
+      🌐 डिजिटल माध्यमों से हमसे जुड़ें
+    </h3>
+
+    
+<div className="social-grid">
+
+  <div className="social-item whatsapp">
+    <FaWhatsapp />
+    <p>WhatsApp</p>
+  </div>
+
+  <div className="social-item facebook">
+    <FaFacebookF />
+    <p>Facebook</p>
+  </div>
+
+  <div className="social-item gmail">
+    <SiGmail />
+    <p>Gmail</p>
+  </div>
+
+  <div className="social-item youtube">
+    <FaYoutube />
+    <p>YouTube</p>
+  </div>
+
+  <div className="social-item telegram">
+    <FaTelegramPlane />
+    <p>Telegram</p>
+  </div>
+
+  <div className="social-item instagram">
+    <FaInstagram />
+    <p>Instagram</p>
+  </div>
+
+</div>
+
+
+    <p className="contact-note">
+      समाज की एकता और परिवारों के बेहतर भविष्य के लिए
+      हमसे जुड़े रहें।
+    </p>
+
+  </div>
+
 </section>
 
       {/* FOOTER */}
