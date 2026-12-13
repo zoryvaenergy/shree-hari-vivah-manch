@@ -101,7 +101,7 @@ function App() {
               onClick={openRegistration}
               aria-label="परिवार पंजीकरण करें"
             >
-              👨‍👩‍👧 परिवार पंजीकरण करें
+              👨‍👩‍👧 वैवाहिक बायोडाटा पंजीकरण करें
             </button>
 
           </div>

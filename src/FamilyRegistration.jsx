@@ -1,3 +1,4 @@
+import digitalSevaCardPreview from "./assets/digital-seva-card-preview.png";
 import { useState } from "react";
 import { ref, push, set } from "firebase/database";
 import { db, auth } from "./firebase";
@@ -146,6 +147,7 @@ function Section({ title, children }) {
 
 function FamilyRegistration() {
   const [form, setForm] = useState(initialForm);
+  const [showCardBenefits, setShowCardBenefits] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 const [registrationId, setRegistrationId] = useState("");
 const [savedPhotoUrl, setSavedPhotoUrl] = useState("");
@@ -320,7 +322,7 @@ await set(newRegistrationRef, registrationData);
 setSavedPhotoUrl(photoUrl);
 setRegistrationId(newRegistrationRef.key);
 
-alert("परिवार पंजीकरण सफलतापूर्वक सेव हो गया।");
+alert("वैवाहिक बायोडाटा सफलतापूर्वक सेव हो गया।");
 setSubmitted(true);
 
 } catch (error) {
@@ -356,7 +358,7 @@ setSubmitted(true);
 
     const shareText = [
       "श्री हरि सर्व स्वर्णकार समाज विवाह मंच",
-      "परिवार पंजीकरण परिचय पत्र",
+      "वैवाहिक बायोडाटा परिचय पत्र परिचय पत्र",
       `नाम: ${form.fullName}`,
       `पंजीकरण ID: ${registrationId}`,
       `शिक्षा: ${form.education}`,
@@ -389,7 +391,7 @@ setSubmitted(true);
     <p>परिवार से परिवार तक, श्रेष्ठ रिश्तों का सेतु</p>
 
     <div className="biodata-heading">
-      परिवार पंजीकरण परिचय पत्र
+      वैवाहिक बायोडाटा परिचय पत्र
     </div>
 
     <div className="biodata-id">
@@ -482,7 +484,7 @@ setSubmitted(true);
       <div className="registration-container">
 
         <div className="registration-heading">
-          <h1>परिवार पंजीकरण</h1>
+          <h1>वैवाहिक बायोडाटा पंजीकरण</h1>
           <p>
             श्री हरि सर्व स्वर्णकार समाज विवाह मंच में
             आपका स्वागत है।
@@ -490,6 +492,129 @@ setSubmitted(true);
         </div>
 
         <form onSubmit={handleSubmit}>
+
+{/* DIGITAL SEVA CARD OPTIONS */}
+<div className="digital-card-options">
+
+  {/* CARD APPLICATION BOX */}
+  <div className="digital-card-box application-box">
+    <div className="digital-card-icon"></div>
+    <h2>डिजिटल सेवा कार्ड बनाएँ</h2>
+    <img
+  src={digitalSevaCardPreview}
+  alt="अखण्ड भारतीय स्वर्णकार सामाजिक संस्था डिजिटल सेवा कार्ड"
+  className="digital-card-preview-image"
+/>
+    <span className="optional-tag">वैकल्पिक सुविधा</span>
+    <p>
+  एक डिजिटल पहचान, समाज की एकता का मजबूत सूत्र!
+  आइए, डिजिटल सेवा कार्ड के माध्यम से सम्पूर्ण
+  स्वर्णकार समाज को एक सूत्र में जोड़ें।
+</p>
+
+    <a
+      href="https://swarnkarsamaj.zoryvaenergy.in/institution-register"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="digital-card-btn"
+    >
+      संस्था से जुड़ें एवं पंजीकरण करें →
+    </a>
+  </div>
+
+  {/* CARD BENEFITS BOX */}
+  <div className="digital-card-box benefits-box">
+    <div className="digital-card-icon"></div>
+    <h2>डिजिटल सेवा कार्ड के फायदे</h2>
+    <img
+  src={digitalSevaCardPreview}
+  alt="अखण्ड भारतीय स्वर्णकार सामाजिक संस्था डिजिटल सेवा कार्ड"
+  className="digital-card-preview-image"
+/>
+    <p>
+      डिजिटल सदस्यता, संस्था से जुड़ाव और समाज की
+      विभिन्न सेवाओं एवं सुविधाओं की जानकारी प्राप्त करें।
+    </p>
+
+    <button
+      type="button"
+      className="digital-card-btn"
+      onClick={() => setShowCardBenefits(!showCardBenefits)}
+    >
+      {showCardBenefits ? "जानकारी बंद करें ↑" : "कार्ड के फायदे जानें →"}
+    </button>
+
+    
+{showCardBenefits && (
+  <div className="card-benefits-fullpage">
+
+    <div className="benefits-page-header">
+      <h1>🌹 हमारा संकल्प 🌹</h1>
+      <h2>एक संगठित, आत्मनिर्भर, समृद्ध और संस्कारवान स्वर्णकार समाज</h2>
+      <h3>अखण्ड भारतीय स्वर्णकार सामाजिक संस्था</h3>
+      <p>सम्पूर्ण भारतीय स्वर्णकार समाज उत्थान मिशन</p>
+    </div>
+
+    <div className="benefits-page-content">
+      <h2>हमारे प्रमुख प्रोजेक्ट एवं कार्यक्षेत्र</h2>
+
+      <div className="benefit-item">
+        <h3>🏪 1. समाज सूत्र</h3>
+        <p>अपने समाज के उत्पाद, दुकानें, सेवाएँ और अपना डिजिटल बाजार।</p>
+      </div>
+
+      <div className="benefit-item">
+        <h3>☀️ 2. ZORYVA ENERGY</h3>
+        <p>सोलर ऊर्जा, व्यवसाय, प्रशिक्षण और रोजगार के अवसर।</p>
+      </div>
+
+      <div className="benefit-item">
+        <h3>🌐 3. ZORY GLOBAL</h3>
+        <p>डिजिटल तकनीक, नवाचार और व्यावसायिक विस्तार।</p>
+      </div>
+
+      <div className="benefit-item">
+        <h3>🤝 4. ZORY SOCIAL</h3>
+        <p>समाज का अपना डिजिटल संपर्क, संवाद और सहयोग मंच।</p>
+      </div>
+
+      <div className="benefit-item">
+        <h3>💍 5. परिवार एवं वैवाहिक परिचय</h3>
+        <p>बेटियों एवं बेटों के लिए व्यवस्थित वैवाहिक परिचय और बायोडाटा सुविधा।</p>
+      </div>
+
+      <div className="benefit-item">
+        <h3>🎓 6. शिक्षा एवं आत्मनिर्भरता</h3>
+        <p>शिक्षा, छात्रवृत्ति, कौशल प्रशिक्षण, महिला सशक्तिकरण और रोजगार।</p>
+      </div>
+
+      <div className="benefit-item">
+        <h3>❤️ 7. सामाजिक सहयोग</h3>
+        <p>स्वास्थ्य जागरूकता, जरूरतमंद परिवारों की सहायता और स्वयंसेवक नेटवर्क।</p>
+      </div>
+
+      <div className="benefits-page-footer">
+        <h2>अपने लोग • अपने उत्पाद • अपनी सेवाएँ</h2>
+        <h2>अपना बाजार • अपना साझा भविष्य</h2>
+        <h3>एक समाज • एक आवाज • एक लक्ष्य</h3>
+        <p>✨ सेवा • संगठन • समृद्धि ✨</p>
+      </div>
+    </div>
+
+    <button
+      type="button"
+      className="benefits-back-btn"
+      onClick={() => setShowCardBenefits(false)}
+    >
+      ← वापस पंजीकरण पेज पर जाएँ
+    </button>
+
+  </div>
+)}
+
+  </div>
+
+</div>
 
           <Section title="फोटो एवं व्यक्तिगत परिचय">
             <div className="form-group full-width">

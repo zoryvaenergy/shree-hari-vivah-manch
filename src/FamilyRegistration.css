@@ -1098,3 +1098,299 @@ body,
   margin: 0 !important;
   line-height: 1;
 }
+
+/* DIGITAL SEVA CARD BOXES */
+
+.digital-card-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin: 10px 0 35px;
+}
+
+.digital-card-box {
+  padding: 25px 20px;
+  border: 2px solid #d5ad50;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 5px 18px rgba(80, 45, 20, 0.10);
+}
+
+.application-box {
+  background: linear-gradient(145deg, #fff5e5, #fffaf0);
+}
+
+.benefits-box {
+  background: linear-gradient(145deg, #fff8dc, #fffdf3);
+}
+
+.digital-card-icon {
+  font-size: 38px;
+  margin-bottom: 8px;
+}
+
+.digital-card-box h2 {
+  color: #84232c;
+  font-size: 22px;
+  margin: 5px 0 10px;
+}
+
+.optional-tag {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  background: #f1e1bd;
+  color: #714b13;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.digital-card-box p {
+  color: #514237;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.digital-card-btn {
+  display: inline-block;
+  width: 100%;
+  margin-top: 12px;
+  padding: 13px 12px;
+  border: none;
+  border-radius: 9px;
+  background: #84232c;
+  color: #fff;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.benefits-box .digital-card-btn {
+  background: #9a6a16;
+}
+
+.digital-card-benefits-list {
+  margin-top: 15px;
+  padding: 12px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.75);
+  text-align: left;
+}
+
+.digital-card-benefits-list p {
+  margin: 8px 0;
+  font-size: 14px;
+}
+
+@media (max-width: 700px) {
+  .digital-card-options {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* DIGITAL SEVA CARD PREVIEW IMAGE */
+
+.digital-card-preview-image {
+  display: block;
+  width: 90%;
+max-width: 340px;
+  height: auto;
+  aspect-ratio: 1672 / 941;
+  object-fit: contain;
+  margin: 16px auto;
+  border: 2px solid #d5ad50;
+  border-radius: 14px;
+  box-shadow:
+    0 5px 18px rgba(120, 75, 10, 0.22),
+    0 0 12px rgba(212, 175, 55, 0.18);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.digital-card-preview-image:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(120, 75, 10, 0.30);
+}
+
+@media (max-width: 700px) {
+  .digital-card-preview-image {
+    width: 100%;
+    max-width: 300px;
+    margin: 12px auto;
+  }
+}
+
+.card-benefits-fullpage {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  overflow-y: auto;
+  padding: 30px 20px;
+  background: linear-gradient(135deg, #fffaf0, #f5e8ce);
+  color: #3b2118;
+}
+
+.benefits-page-header {
+  max-width: 950px;
+  margin: 0 auto 30px;
+  padding: 30px 20px;
+  text-align: center;
+  color: #ffe5a0;
+  background: linear-gradient(135deg, #310b0b, #651c20);
+  border: 3px solid #c9a343;
+  border-radius: 18px;
+  box-shadow: 0 8px 25px rgba(70, 30, 10, 0.2);
+}
+
+.benefits-page-header h1 {
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.benefits-page-header h2 {
+  font-size: 23px;
+  margin: 12px 0;
+}
+
+.benefits-page-header h3 {
+  font-size: 21px;
+  margin: 12px 0 5px;
+}
+
+.benefits-page-header p {
+  margin: 8px 0 0;
+}
+
+.benefits-page-content {
+  max-width: 950px;
+  margin: auto;
+}
+
+.benefits-page-content > h2 {
+  text-align: center;
+  color: #81232d;
+  margin-bottom: 22px;
+}
+
+.benefit-item {
+  padding: 18px 22px;
+  margin-bottom: 14px;
+  background: #fff;
+  border: 1px solid #d8b65c;
+  border-left: 5px solid #a87920;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(70, 30, 10, 0.06);
+}
+
+.benefit-item h3 {
+  color: #81232d;
+  margin: 0 0 8px;
+  font-size: 19px;
+}
+
+.benefit-item p {
+  margin: 0;
+  line-height: 1.8;
+  font-size: 16px;
+}
+
+.benefits-page-footer {
+  margin: 25px auto;
+  padding: 25px 15px;
+  text-align: center;
+  color: #ffe5a0;
+  background: #40100f;
+  border: 2px solid #c9a343;
+  border-radius: 15px;
+}
+
+.benefits-page-footer h2 {
+  font-size: 20px;
+}
+
+.benefits-page-footer h3 {
+  color: #fff;
+}
+
+.benefits-back-btn {
+  display: block;
+  max-width: 350px;
+  width: 100%;
+  margin: 25px auto;
+  padding: 15px;
+  border: none;
+  border-radius: 10px;
+  color: white;
+  background: #85232e;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.benefits-back-btn:hover {
+  background: #5d1720;
+}
+
+@media (max-width: 600px) {
+  .card-benefits-fullpage {
+    padding: 15px 12px;
+  }
+
+  .benefits-page-header h1 {
+    font-size: 25px;
+  }
+
+  .benefits-page-header h2 {
+    font-size: 18px;
+  }
+
+  .benefit-item {
+    padding: 15px;
+  }
+}
+
+/* Benefits page heading contrast fix */
+.benefits-page-header h1,
+.benefits-page-header h2,
+.benefits-page-header h3,
+.benefits-page-header p {
+  color: #ffe5a0 !important;
+  opacity: 1 !important;
+}
+
+.benefits-page-footer h2,
+.benefits-page-footer h3,
+.benefits-page-footer p {
+  color: #ffe5a0 !important;
+  opacity: 1 !important;
+}
+
+.benefits-page-header h1 {
+  text-shadow: 0 2px 8px rgba(255, 215, 120, 0.35);
+}
+
+.benefits-page-footer {
+  box-shadow: 0 6px 20px rgba(60, 20, 10, 0.18);
+}
+
+/* Benefits page open: background scrolling disabled */
+html:has(.card-benefits-fullpage),
+body:has(.card-benefits-fullpage) {
+  overflow: hidden !important;
+}
+
+/* Only benefits page will scroll */
+.card-benefits-fullpage {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  overflow-y: auto;
+  overflow-x: hidden;
+  width: 100%;
+  height: 100vh;
+  box-sizing: border-box;
+  padding: 30px 20px;
+}
+
+
