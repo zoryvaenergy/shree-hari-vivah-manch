@@ -1,0 +1,695 @@
+
+.marriage-registration-page {
+  min-height: 100vh;
+  padding: 30px 16px 50px;
+  background: #f7f3ef;
+  font-family: inherit;
+}
+
+.marriage-registration-container {
+  max-width: 950px;
+  margin: 0 auto;
+}
+
+.marriage-registration-header {
+  text-align: center;
+  background: linear-gradient(135deg, #5b1020, #8b2638);
+  color: #fff;
+  padding: 30px 20px;
+  border-radius: 16px;
+  margin-bottom: 24px;
+  box-shadow: 0 5px 18px rgba(70, 15, 25, 0.15);
+}
+
+.marriage-registration-header h1 {
+  margin: 0 0 12px;
+  font-size: 28px;
+  color: #f8d98b;
+}
+
+.marriage-registration-header p {
+  margin: 7px 0;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.marriage-registration-fee {
+  background: #fff8e8;
+  border: 1px solid #e5c477;
+  border-radius: 12px;
+  padding: 18px;
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.marriage-registration-fee h2 {
+  color: #7b1e2d;
+  margin: 0 0 8px;
+  font-size: 23px;
+}
+
+.marriage-registration-fee strong {
+  color: #a36b00;
+  font-size: 28px;
+}
+
+.marriage-form-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 24px;
+  margin-bottom: 22px;
+  box-shadow: 0 3px 14px rgba(0, 0, 0, 0.06);
+}
+
+.marriage-form-card h2 {
+  color: #7b1e2d;
+  font-size: 21px;
+  margin: 0 0 20px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #f0dfc0;
+}
+
+.marriage-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.marriage-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.marriage-form-group.full-width {
+  grid-column: 1 / -1;
+}
+
+.marriage-form-group label {
+  color: #333;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.marriage-form-group input,
+.marriage-form-group select,
+.marriage-form-group textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #d8d1ca;
+  border-radius: 8px;
+  font-size: 15px;
+  background: #fff;
+  outline: none;
+}
+
+.marriage-form-group input:focus,
+.marriage-form-group select:focus,
+.marriage-form-group textarea:focus {
+  border-color: #8b2638;
+  box-shadow: 0 0 0 2px rgba(139, 38, 56, 0.1);
+}
+
+.marriage-form-group textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.marriage-photo-preview {
+  width: 110px;
+  height: 110px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 2px solid #e5c477;
+  margin-top: 10px;
+}
+
+.marriage-payment-box {
+  background: #fffaf0;
+  border: 1px solid #e5c477;
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+}
+
+.marriage-payment-qr {
+  width: 210px;
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 15px auto;
+  border-radius: 10px;
+}
+
+.marriage-submit-btn {
+  width: 100%;
+  border: none;
+  border-radius: 10px;
+  padding: 15px;
+  background: #7b1e2d;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 18px;
+}
+
+.marriage-submit-btn:hover {
+  background: #5b1020;
+}
+
+.marriage-submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.marriage-success-box {
+  background: #edf8ef;
+  color: #176b32;
+  border: 1px solid #a8d9b2;
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.marriage-error {
+  color: #c62828;
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  .marriage-registration-page {
+    padding: 16px 10px 30px;
+  }
+
+  .marriage-registration-header {
+    padding: 24px 14px;
+  }
+
+  .marriage-registration-header h1 {
+    font-size: 22px;
+  }
+
+  .marriage-form-card {
+    padding: 17px 13px;
+  }
+
+  .marriage-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .marriage-form-group.full-width {
+    grid-column: auto;
+  }
+
+  .marriage-registration-fee strong {
+    font-size: 24px;
+  }
+}
+
+/* =================================
+   MARRIAGE REGISTRATION FINAL DESIGN
+================================= */
+
+/* Registration Fee */
+.marriage-registration-fee {
+  background: #fff8e8;
+  border: 1px solid #e5c477;
+}
+
+.marriage-registration-fee h2 {
+  color: #7b1e2d;
+}
+
+.marriage-registration-fee strong {
+  color: #a36b00;
+}
+
+.marriage-registration-fee p {
+  color: #5b1020 !important;
+  font-weight: 600;
+  font-size: 15px;
+  margin-top: 10px;
+}
+
+/* All Form Cards */
+.marriage-form-card {
+  background: #ffffff;
+  border: 1px solid #eee5dc;
+}
+
+.marriage-form-card h2 {
+  color: #7b1e2d;
+  border-bottom-color: #e5c477;
+}
+
+/* Family Applicant Description */
+.marriage-form-card > p {
+  color: #5b1020 !important;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.7;
+  text-align: center;
+}
+
+/* Payment Box */
+.marriage-payment-box {
+  background: #fffaf0;
+  border: 1px solid #e5c477;
+}
+
+.marriage-payment-box h3 {
+  color: #7b1e2d !important;
+  font-size: 22px;
+  margin-bottom: 8px;
+}
+
+.marriage-payment-box strong {
+  display: block;
+  color: #a36b00 !important;
+  font-size: 28px;
+  font-weight: 800;
+  margin: 8px 0;
+}
+
+.marriage-payment-box p {
+  color: #5b1020 !important;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.7;
+  margin: 10px 0;
+}
+
+/* Payment QR */
+.marriage-payment-qr {
+  width: 210px;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  background: #ffffff;
+  padding: 8px;
+  border: 1px solid #eee0c4;
+  border-radius: 12px;
+}
+
+/* Form Labels */
+.marriage-form-group label {
+  color: #38252a;
+  font-weight: 700;
+}
+
+/* Input Fields */
+.marriage-form-group input,
+.marriage-form-group select,
+.marriage-form-group textarea {
+  color: #292929;
+  background: #ffffff;
+  border: 1px solid #d8d1ca;
+}
+
+.marriage-form-group input::placeholder,
+.marriage-form-group textarea::placeholder {
+  color: #888888;
+  opacity: 1;
+}
+
+/* Submit Button */
+.marriage-submit-btn {
+  background: #7b1e2d;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.marriage-submit-btn:hover {
+  background: #5b1020;
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+  .marriage-registration-header h1 {
+    font-size: 22px;
+  }
+
+  .marriage-registration-fee h2 {
+    font-size: 20px;
+  }
+
+  .marriage-registration-fee p,
+  .marriage-payment-box p,
+  .marriage-form-card > p {
+    font-size: 14px;
+  }
+
+  .marriage-payment-box strong {
+    font-size: 25px;
+  }
+
+  .marriage-payment-qr {
+    width: 190px;
+  }
+}
+
+/* Marriage Registration Submit Button */
+
+.marriage-form-submit {
+  width: 100%;
+  margin-top: 25px;
+  padding: 20px 0 5px;
+  text-align: center;
+}
+
+.marriage-form-submit button {
+  width: 100%;
+  max-width: 420px;
+  padding: 16px 25px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #8b5e00, #d4a017, #f5d77a);
+  color: #ffffff;
+  font-size: 19px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(139, 94, 0, 0.25);
+  transition: all 0.3s ease;
+}
+
+.marriage-form-submit button:hover:not(:disabled) {
+  background: linear-gradient(135deg, #704900, #b8860b, #e5bd50);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(139, 94, 0, 0.35);
+}
+
+.marriage-form-submit button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+  .marriage-form-submit button {
+    max-width: 100%;
+    font-size: 16px;
+    padding: 14px;
+  }
+}
+
+.marriage-success-page {
+  min-height: 80vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+  background: #fff8ef;
+}
+
+.marriage-success-card {
+  width: 100%;
+  max-width: 650px;
+  padding: 35px;
+  background: white;
+  border-radius: 18px;
+  text-align: center;
+  box-shadow: 0 5px 25px rgba(0,0,0,0.10);
+}
+
+.success-icon {
+  width: 75px;
+  height: 75px;
+  margin: auto;
+  border-radius: 50%;
+  background: #e5f8e9;
+  color: #16843a;
+  font-size: 48px;
+  line-height: 75px;
+}
+
+.marriage-success-card h1 {
+  color: #176b37;
+  font-size: 25px;
+  margin: 20px 0;
+}
+
+.success-registration-id {
+  background: #fff8e5;
+  padding: 18px;
+  margin: 20px 0;
+  border: 1px solid #e6c66b;
+  border-radius: 10px;
+}
+
+.success-registration-id span,
+.success-registration-id strong {
+  display: block;
+  margin: 7px;
+}
+
+.success-details {
+  text-align: left;
+  padding: 15px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.success-pending {
+  background: #fff4df;
+  padding: 15px;
+  border-radius: 8px;
+  color: #805b13;
+  margin: 15px 0;
+}
+
+.marriage-success-card button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 12px;
+  border: none;
+  border-radius: 8px;
+  background: #8b263d;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  .marriage-success-card,
+  .marriage-success-card * {
+    visibility: visible;
+  }
+
+  .marriage-success-card {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    max-width: 100%;
+    box-shadow: none;
+  }
+
+  .marriage-success-card button {
+    display: none;
+  }
+}
+
+/* ================================
+   MARRIAGE SUCCESS PAGE
+================================ */
+
+.marriage-success-page {
+  min-height: 100vh;
+  padding: 30px 15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #fff8ef;
+  box-sizing: border-box;
+}
+
+.marriage-success-card {
+  width: 100%;
+  max-width: 650px;
+  padding: 35px;
+  background: #ffffff;
+  border: 1px solid #ead9b4;
+  border-radius: 18px;
+  box-shadow: 0 8px 30px rgba(80, 30, 30, 0.10);
+  color: #333333;
+  box-sizing: border-box;
+}
+
+.success-icon {
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e7f7ed;
+  color: #168044;
+  border-radius: 50%;
+  font-size: 38px;
+  font-weight: bold;
+}
+
+.marriage-success-card h1 {
+  color: #176b3a;
+  text-align: center;
+  font-size: 27px;
+  margin-bottom: 15px;
+}
+
+.marriage-success-card > p {
+  color: #444444;
+  text-align: center;
+  font-size: 16px;
+}
+
+.success-registration-id {
+  margin: 25px 0;
+  padding: 20px;
+  text-align: center;
+  background: #fff9e8;
+  border: 1px solid #e6c875;
+  border-radius: 12px;
+}
+
+.success-registration-id span {
+  display: block;
+  color: #80551b;
+  font-size: 15px;
+  margin-bottom: 10px;
+}
+
+.success-registration-id strong {
+  color: #8b233e;
+  font-size: 19px;
+  overflow-wrap: anywhere;
+}
+
+.success-details {
+  padding: 15px;
+  margin: 20px 0;
+  background: #fffdf9;
+  border: 1px solid #eee3d5;
+  border-radius: 12px;
+}
+
+.success-details p {
+  color: #333333;
+  font-size: 16px;
+  line-height: 1.8;
+  margin: 8px 0;
+}
+
+.success-details strong {
+  color: #7e233c;
+  font-weight: 700;
+}
+
+.success-pending {
+  padding: 15px;
+  margin: 20px 0;
+  text-align: center;
+  background: #fff4d9;
+  border-radius: 10px;
+  color: #80530b;
+  font-weight: 600;
+  line-height: 1.7;
+}
+
+.marriage-success-card button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 12px;
+  border: none;
+  border-radius: 9px;
+  background: #8b233e;
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.marriage-success-card button:hover {
+  background: #68172e;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 600px) {
+  .marriage-success-page {
+    padding: 15px 10px;
+    align-items: flex-start;
+  }
+
+  .marriage-success-card {
+    padding: 22px 16px;
+  }
+
+  .marriage-success-card h1 {
+    font-size: 22px;
+  }
+
+  .success-details p {
+    font-size: 14px;
+  }
+
+  .success-registration-id strong {
+    font-size: 16px;
+  }
+}
+
+/* PDF Download */
+
+@media print {
+  .marriage-success-page {
+    background: #ffffff;
+    padding: 0;
+  }
+
+  .marriage-success-card {
+    box-shadow: none;
+  }
+}
+
+/* PDF Receipt Header */
+
+.pdf-receipt-header {
+  text-align: center;
+  padding: 20px 12px;
+  margin-bottom: 20px;
+  border: 2px solid #d5b45b;
+  border-radius: 10px;
+  background: #fffaf0;
+}
+
+.pdf-receipt-header h2 {
+  color: #84243e;
+  font-size: 22px;
+  margin-bottom: 8px;
+}
+
+.pdf-receipt-header p {
+  color: #444;
+  font-size: 14px;
+  margin: 6px 0;
+}
+
+.pdf-receipt-header h3 {
+  color: #8b233e;
+  font-size: 21px;
+  margin: 15px 0 8px;
+}
+
+.pdf-divider {
+  height: 2px;
+  background: #d5b45b;
+  margin: 12px auto;
+  width: 80%;
+}
