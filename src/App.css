@@ -1982,3 +1982,141 @@ body {
 .youtube svg { color: #FF0000; }
 .telegram svg { color: #229ED9; }
 .instagram svg { color: #E4405F; }
+
+/* SAMMELAN SECTION */
+.sammelan-section {
+  padding: 65px 20px;
+  background: linear-gradient(135deg, #160b20, #090d20);
+  color: #fff;
+  text-align: center;
+  border-top: 1px solid rgba(212, 175, 55, 0.4);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.4);
+}
+
+.sammelan-heading > span {
+  color: #f5ce69;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.sammelan-heading h2 {
+  color: #f5ce69;
+  font-size: 32px;
+  margin: 15px 0;
+}
+
+.sammelan-heading p {
+  font-size: 18px;
+  line-height: 1.7;
+  margin-bottom: 30px;
+}
+
+.sammelan-info-card {
+  max-width: 950px;
+  margin: 30px auto 45px;
+  padding: 28px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(245, 206, 105, 0.4);
+  border-radius: 18px;
+}
+
+.sammelan-info-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  text-align: left;
+}
+
+.sammelan-info-item > span {
+  font-size: 30px;
+}
+
+.sammelan-info-item strong {
+  color: #f5ce69;
+  font-size: 18px;
+}
+
+.sammelan-info-item p {
+  margin: 5px 0 0;
+  font-size: 16px;
+}
+
+.sammelan-registration-heading h2 {
+  color: #f5ce69;
+  font-size: 28px;
+}
+
+.sammelan-registration-heading p {
+  font-size: 17px;
+  margin-bottom: 25px;
+}
+
+.sammelan-registration-grid {
+  max-width: 1100px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.sammelan-register-btn {
+  width: 100%;
+  min-height: 175px;
+  padding: 25px 18px;
+  border: 1px solid #e5bd57;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #fff4d5, #e8bd63);
+  color: #4b1720;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.sammelan-register-btn:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 25px rgba(245, 206, 105, 0.25);
+}
+
+.sammelan-register-btn > span {
+  font-size: 35px;
+}
+
+.sammelan-register-btn strong {
+  font-size: 19px;
+}
+
+.sammelan-register-btn small {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 768px) {
+  .sammelan-section {
+    padding: 45px 15px;
+  }
+
+  .sammelan-heading h2 {
+    font-size: 25px;
+  }
+
+  .sammelan-info-card {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+
+  .sammelan-registration-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sammelan-register-btn {
+    min-height: 145px;
+  }
+}

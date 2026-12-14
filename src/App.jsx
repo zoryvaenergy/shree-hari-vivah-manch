@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import FamilyRegistration from './FamilyRegistration'
+import GuestRegistration from './GuestRegistration'
+import ParichayRegistration from './ParichayRegistration'
 import './App.css'
 import {
   FaWhatsapp,
@@ -17,7 +19,8 @@ function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const isRegistration =
     window.location.pathname === '/family-registration'
-
+const isGuestRegistration = window.location.pathname === '/guest-registration'
+const isParichayRegistration = window.location.pathname === '/parichay-registration'
   const openRegistration = () => {
     window.location.href = '/family-registration'
   }
@@ -29,6 +32,12 @@ function App() {
   if (isRegistration) {
     return <FamilyRegistration onGoHome={goHome} />
   }
+if (isGuestRegistration) {
+  return <GuestRegistration onGoHome={goHome} />
+}
+if (isParichayRegistration) {
+  return <ParichayRegistration onGoHome={goHome} />
+}
 
   return (
     <div className="app">
@@ -116,6 +125,96 @@ function App() {
           </div>
 
         </section>
+
+{/* SAMMELAN INFORMATION & REGISTRATION */}
+<section className="sammelan-section" id="sammelan">
+
+  <div className="sammelan-heading">
+    <span>🌹 विशेष आयोजन – 2027 🌹</span>
+
+    <h2>वैवाहिक परिचय सम्मेलन एवं परिवार मिलन</h2>
+
+    <p>
+      सम्पूर्ण स्वर्णकार समाज के परिवारों का
+      परिचय, मिलन और सामाजिक एकता का आयोजन।
+    </p>
+  </div>
+
+  <div className="sammelan-info-card">
+
+    <div className="sammelan-info-item">
+      <span>📅</span>
+      <div>
+        <strong>दिनांक</strong>
+        <p>20 एवं 21 अप्रैल 2027</p>
+      </div>
+    </div>
+
+    <div className="sammelan-info-item">
+      <span>📍</span>
+      <div>
+        <strong>स्थान</strong>
+        <p>रावतभाटा, जिला चित्तौड़गढ़, राजस्थान</p>
+      </div>
+    </div>
+
+    <div className="sammelan-info-item">
+      <span>🤝</span>
+      <div>
+        <strong>आयोजन</strong>
+        <p>वैवाहिक परिचय सम्मेलन एवं परिवार मिलन</p>
+      </div>
+    </div>
+
+    <div className="sammelan-info-item">
+      <span>💐</span>
+      <div>
+        <strong>विशेष आयोजन</strong>
+        <p>51 जोड़ों का सामूहिक वैवाहिक सम्मेलन</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div className="sammelan-registration-heading">
+    <h2>पंजीकरण करें</h2>
+    <p>अपने उद्देश्य के अनुसार नीचे दिए गए पंजीकरण का चयन करें।</p>
+  </div>
+
+  <div className="sammelan-registration-grid">
+
+    <button
+      className="sammelan-register-btn guest-btn"
+      onClick={() => window.location.href = "/guest-registration"}
+    >
+      <span>👥</span>
+      <strong>अतिथि पंजीकरण</strong>
+      <small>सम्मेलन में अतिथि के रूप में शामिल होने के लिए</small>
+    </button>
+
+    <button
+      className="sammelan-register-btn introduction-btn"
+      onClick={() => window.location.href = "/parichay-registration"}
+    >
+      <span>💍</span>
+      <strong>परिचय सम्मेलन पंजीकरण</strong>
+      <small>वैवाहिक परिचय सम्मेलन में भाग लेने के लिए</small>
+    </button>
+
+    <button
+      className="sammelan-register-btn marriage-btn"
+      onClick={() => window.location.href = "/family-registration"}
+    >
+      <span>💐</span>
+      <strong>वैवाहिक (विवाह) पंजीकरण</strong>
+      <small>विवाह योग्य युवक-युवती का बायोडाटा दर्ज करें</small>
+    </button>
+
+  </div>
+
+</section>
+
+
                   {/* ABOUT SECTION */}
         <section className="about-section" id="about">
 
