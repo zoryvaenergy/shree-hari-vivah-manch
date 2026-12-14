@@ -2,6 +2,7 @@ import { useState } from 'react'
 import FamilyRegistration from './FamilyRegistration'
 import GuestRegistration from './GuestRegistration'
 import ParichayRegistration from './ParichayRegistration'
+import MarriageRegistration from './MarriageRegistration'
 import './App.css'
 import {
   FaWhatsapp,
@@ -21,6 +22,7 @@ function App() {
     window.location.pathname === '/family-registration'
 const isGuestRegistration = window.location.pathname === '/guest-registration'
 const isParichayRegistration = window.location.pathname === '/parichay-registration'
+const isMarriageRegistration = window.location.pathname === '/marriage-registration'
   const openRegistration = () => {
     window.location.href = '/family-registration'
   }
@@ -38,7 +40,9 @@ if (isGuestRegistration) {
 if (isParichayRegistration) {
   return <ParichayRegistration onGoHome={goHome} />
 }
-
+if (isMarriageRegistration) {
+  return <MarriageRegistration onGoHome={goHome} />
+}
   return (
     <div className="app">
 
@@ -203,7 +207,7 @@ if (isParichayRegistration) {
 
     <button
       className="sammelan-register-btn marriage-btn"
-      onClick={() => window.location.href = "/family-registration"}
+      onClick={() => window.location.href = "/marriage-registration"}
     >
       <span>💐</span>
       <strong>वैवाहिक (विवाह) पंजीकरण</strong>

@@ -111,3 +111,11 @@
     -webkit-print-color-adjust: exact;
   }
 }
+.guest-payment-qr {
+  display: block;
+  width: 220px;
+  max-width: 100%;
+  height: auto;
+  margin: 15px auto;
+  object-fit: contain;
+}
